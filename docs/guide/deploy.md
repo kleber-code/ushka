@@ -117,8 +117,8 @@ RUN useradd --system --uid 10001 app && chown -R app /app
 USER app
 
 EXPOSE 8000
-HEALTHCHECK --interval=30s --timeout=3s \
-  CMD python -c "import urllib.request,sys; sys.exit(urllib.request.urlopen('http://127.0.0.1:8000/healthz').status != 200)"
+HEALTHCHECK --interval=30s --timeout=10s \
+  CMD ["python", "-c", "import urllib.request,sys; sys.exit(urllib.request.urlopen('http://127.0.0.1:8000/healthz', timeout=8).status != 200)"]
 CMD ["ushka", "run", "app:app", "--host", "0.0.0.0"]
 ```
 
@@ -129,6 +129,12 @@ docker run -p 8000:8000 \
   -e USHKA_SECURITY_ALLOWED_HOSTS=example.com \
   myapp
 ```
+
+Write `HEALTHCHECK` as a JSON list, as above. Without it Docker runs the check in a
+shell, and on a timeout it kills the shell and leaves Python behind.
+
+`ushka run` can be process 1 of the container: it then reaps orphaned processes and
+forwards signals by itself, so you do not need `docker run --init` or `tini`.
 
 Keep `.env` out of the image (add it to `.dockerignore`) and pass secrets as
 variables at run time. Run `ushka db migrate` as a release step before starting
