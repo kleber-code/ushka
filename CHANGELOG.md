@@ -5,6 +5,14 @@ All notable changes to Ushka. The format follows
 
 ## [Unreleased]
 
+### Fixed
+- **`ushka run` as process 1 of a container no longer collects zombies.** Orphaned processes, such as a health check
+  that timed out, were never reaped and could use up the container's process limit. Process 1 is now a small init that
+  reaps them, forwards signals and exits with the server's status; the server runs in its child. With `--init` or
+  `tini` nothing changes.
+- The Dockerfile in the deploy guide, and the one of the website, run the health check without a shell, so a timeout
+  leaves no process behind. If you copied the old line, change it too.
+
 ## [0.8.0b6] - 2026-11-17
 
 ### Added
