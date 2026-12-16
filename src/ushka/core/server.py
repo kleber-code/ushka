@@ -31,6 +31,8 @@ from uvicorn.server import Server
 from uvicorn.supervisors import multiprocess as _mp
 from uvicorn.supervisors.multiprocess import SIGNALS, Multiprocess, Process
 
+from ushka.core.init import become_init
+
 logger = logging.getLogger("uvicorn.error")
 
 TICK = 1.0  # seconds between wake-ups of an idle worker
@@ -153,6 +155,8 @@ class Supervisor(Multiprocess):
 
 def run_server(app: str, *, host: str, port: int, workers: int, log_config: dict) -> None:
     """Serves `app` (``module:attribute``) until stopped. Several workers get a ``Supervisor``."""
+    if os.getpid() == 1:  # alone in a container: someone has to reap orphans (see ushka.core.init)
+        become_init()
     config = Config(
         app,
         host=host,
