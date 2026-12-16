@@ -36,7 +36,7 @@
   (enforced by `tests/test_guard.py` and `tests/test_architecture.py`), so it can ship standalone.
   `guard/integrations/` adapts it to Starlette, FastAPI and Django (framework imported lazily).
 - `src/ushka/core/`: app, router, config, `settings.py` (the schema of every setting), error handler,
-  logging and `server.py` (the production server).
+  logging, `server.py` (the production server) and `init.py` (reaps orphans when it is process 1).
 - `src/ushka/http/`: request, response, streaming/SSE, WebSocket, cookies, multipart, redirect,
   `params.py` (typed parameters, `Depends`, forms) and `validation.py` (stdlib-only validation).
 - `src/ushka/security/`: the security middleware (CSRF, headers, CORS, trusted hosts), on by default,
