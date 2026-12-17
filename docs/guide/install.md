@@ -7,7 +7,6 @@ macOS and Windows.
 
 ```bash
 pip install ushka        # or: uv add ushka
-pip install "ushka==0.8.0b5"  # the 0.8 beta (see the note below)
 ushka --version
 ```
 
@@ -70,10 +69,10 @@ Ushka.
 
 [Build your first app](quickstart.md) in five minutes.
 
-### Installing the beta
+### Installing a pre-release
 
-Pin the beta version, as above, instead of using `pip install --pre ushka`. An exact
-pre-release version installs only that pre-release, while `--pre` lets pip pick
-pre-releases of **every** package it installs, which can pull in an unfinished
-dependency (for example `httpx` 1.0 development builds). If you must use `--pre`, pin
-what you depend on (`httpx<1`).
+Pin the exact pre-release version (`pip install "ushka==X.YbN"`) instead of using
+`pip install --pre ushka`. An exact pre-release version installs only that pre-release,
+while `--pre` lets pip pick pre-releases of **every** package it installs, which can pull
+in an unfinished dependency (for example `httpx` 1.0 development builds). If you must use
+`--pre`, pin what you depend on (`httpx<1`).
