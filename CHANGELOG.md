@@ -5,6 +5,8 @@ All notable changes to Ushka. The format follows
 
 ## [Unreleased]
 
+## [0.8.0b7] - 2026-12-17
+
 ### Fixed
 - **`ushka run` as process 1 of a container no longer collects zombies.** Orphaned processes, such as a health check
   that timed out, were never reaped and could use up the container's process limit. Process 1 is now a small init that
