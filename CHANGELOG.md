@@ -5,6 +5,11 @@ All notable changes to Ushka. The format follows
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-17
+
+0.8 leaves beta: the same code as 0.8.0b7. `pip install ushka` now installs 0.8. The changes since 0.7 are
+in the 0.8.0b1 to 0.8.0b7 entries below.
+
 ## [0.8.0b7] - 2026-12-17
 
 ### Fixed
