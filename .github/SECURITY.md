@@ -4,7 +4,7 @@ If you believe you found a vulnerability in Ushka, please report it privately. D
 
 ## Reporting a vulnerability
 
-Write to [kleber.code@gmail.com](mailto:kleber.code@gmail.com) with:
+Write to [contact@kvlabs.tech](mailto:contact@kvlabs.tech) with:
 
 - a description of the vulnerability and its impact;
 - the steps to reproduce it, ideally a minimal app;

@@ -24,7 +24,7 @@ chat or discussion space, and any event run under the project's name.
 
 ## Reporting
 
-Write to [kleber.code@gmail.com](mailto:kleber.code@gmail.com). Every report is reviewed and
+Write to [contact@kvlabs.tech](mailto:contact@kvlabs.tech). Every report is reviewed and
 handled promptly and fairly, and the reporter's privacy is respected.
 
 ## Enforcement
